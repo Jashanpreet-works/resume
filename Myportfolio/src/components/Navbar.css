@@ -1,0 +1,135 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 90px;
+}
+
+.nav-items {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 60px;
+  font-size: 25px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.logo {
+  height: 80px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.nav-connect {
+  padding: 15px 25px;
+  border-radius: 50px;
+  background: linear-gradient(267deg, #DA7C25 0.36%, #B923E1);
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.nav-connect:hover {
+  transform: scale(1.05);
+}
+
+.nav-items li p {
+  position: relative;
+  font-size: 20px;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-items li p::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #df8908, #b415ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-items li:hover p::after {
+  transform: scaleX(1);
+}
+
+.nav-items li.active p::after {
+  transform: scaleX(1);
+}
+
+.nav-items li.active p {
+  color: #df8908;
+}
+
+.anchor-link {
+  text-decoration: none;
+  color: white;
+}
+
+.menu-dots,
+.close-icon {
+  display: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-dots:hover,
+.close-icon:hover {
+  transform: scale(1.2);
+}
+
+/* ✅ Responsive menu */
+@media (max-width: 768px) {
+  .navbar {
+    margin: 20px 50px;
+    position: relative;
+  }
+
+  .nav-connect {
+    display: none;
+  }
+
+  .menu-dots {
+    display: block;
+    right: 30px;
+    position: fixed;
+  }
+
+  /* Hidden offscreen by default */
+  .nav-items {
+    position: fixed;
+    flex-direction: column;
+    align-items: start;
+    top: 0;
+    right: -350px;
+    gap: 30px;
+    background-color: #1F0016;
+    width: 250px;
+    height: 100%;
+    z-index: 2;
+    transition: right 0.5s ease;
+    padding: 40px 30px;
+  }
+
+  /* ✅ Slide in when open */
+  .nav-items.open {
+    right: 0;
+  }
+
+  .close-icon {
+    display: block;
+    position: absolute;
+    right: 50px;
+    top: 30px;
+    font-size: 28px;
+    color: white;
+  }
+}
